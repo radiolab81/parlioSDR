@@ -63,6 +63,7 @@ PARLIOSDR: Ethernet OK! IP: 192.168.1.71
 Don't be confused— RAW mode only supports **8 or 16 bits**, because in addition to transmitting actual **RF samples ranging from 8 to 14 bits**, it is also used for the FPGA-DUC, which **always requires 16 bits due to in-band signaling**! The RAW mode does not distinguish between the transmitted content here!
 
 After switching to **soft-DUC mode**, you will see the current bitwidth being used to the DAC; the in-band signaling is handled internally here and does not need to be transferred to an FPGA.
+> In `duc` mode only these n pins (and the clock pin) are driven; the pins above stay free.
 
 ```
 I (203076) PARLIOSDR-DUC: Software-DUC: Daten-Client verbunden (14 Bit, Offset-Binary, AGC, maxrate 10.0 MHz)
