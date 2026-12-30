@@ -78,6 +78,25 @@ I (174922) PARLIOSDR: Control Befehl empfangen, rekonfiguriere PARLIO...
 I (174929) DACOUT: raw (ad9744): 8 Leitungen, 8-Bit-Bus, 5.000 MSPS (Takt: PLL_F160M, Teiler 32.00)
 ```
 
+This example, which uses installed 8-bit DAC, displays a warning. For real RF samples, the client should preferably be set to width 8; however, for a real DAC behind an FPGA, the engine is configured correctly, since the 16-bit in-band signal must be sent to an FPGA, and the FPGA-DUC handles the scaling to 8 bits for the DAC.
+
+```
+ (352651) PARLIOSDR: Warte auf TCP Daten-Verbindung (Port 1234)...
+I (353459) PARLIOSDR: Daten-Client verbunden. Stream beginnt...
+W (353460) PARLIOSDR: raw: width 16 passt nicht zum DAC (r2r8, 8 Bit), Daten gehen 1:1 an den Bus. I/Q-Strom ohne FPGA: "mode duc"; fertige HF-Samples: DAC-Breite im Client pruefen
+I (353470) PARLIOSDR: Control Befehl empfangen, rekonfiguriere PARLIO...
+I (353492) DACOUT: raw (r2r8): 16 Leitungen, 16-Bit-Bus, 2.500 MSPS (Takt: PLL_F160M, Teiler 64.00)
+```
+
+In Soft-DUC mode, only the bit width of the DAC installed on the ESP32 is used.
+
+```
+I (395648) PARLIOSDR: Warte auf TCP Daten-Verbindung (Port 1234)...
+I (398649) PARLIOSDR: Modus -> DUC (Software-Hochmischer)
+I (398651) PARLIOSDR-DUC: Software-DUC: Daten-Client verbunden (8 Bit, Offset-Binary, AGC, maxrate 10.0 MHz)
+I (398687) DACOUT: DUC (r2r8): 8 Leitungen, 8-Bit-Bus, 5.000 MSPS (Takt: PLL_F160M, Teiler 32.00)
+```
+
 Like the smisdr, it expects the RF data stream on port 1234, and can listen for the same control commands via port 5000, just like its larger Raspberry Pi sibling.
 
 for example:
