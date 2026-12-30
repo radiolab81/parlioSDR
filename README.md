@@ -55,11 +55,29 @@ A typical start looks like this (shortened; the log messages of the firmware are
 ```
 PARLIOSDR: Board: Waveshare ESP32-P4-Module-DEV-KIT
 PARLIOSDR: DAC: ad9744, 14 Bit
-DACOUT: ad9744: 14 Leitungen, 16-Bit-Bus, 5.000 MSPS (Takt: PLL_F160M, Teiler 32.00)
+DACOUT: raw (ad9744): 16 Leitungen, 16-Bit-Bus, 5.000 MSPS (Takt: PLL_F160M, Teiler 32.00)
 PARLIOSDR: Control-Server lauscht auf Port 5000
 PARLIOSDR: Warte auf TCP Daten-Verbindung (Port 1234)...
 PARLIOSDR: Ethernet OK! IP: 192.168.1.71
 ```
+Don't be confused— RAW mode only supports **8 or 16 bits**, because in addition to transmitting actual **RF samples ranging from 8 to 14 bits**, it is also used for the FPGA-DUC, which **always requires 16 bits due to in-band signaling**! The RAW mode does not distinguish between the transmitted content here!
+
+After switching to **soft-DUC mode**, you will see the current bitwidth being used to the DAC; the in-band signaling is handled internally here and does not need to be transferred to an FPGA.
+
+```
+I (203076) PARLIOSDR-DUC: Software-DUC: Daten-Client verbunden (14 Bit, Offset-Binary, AGC, maxrate 10.0 MHz)
+I (203141) DACOUT: DUC (ad9744): 14 Leitungen, 16-Bit-Bus, 5.000 MSPS (Takt: PLL_F160M, Teiler 32.00)
+I (203142) PARLIOSDR-DUC: DUC-Ausgang: 14 Bit, Ring 4880 KiB
+I (203145) PARLIOSDR-DUC: 14-Bit-DAC rechtsbuendig an D0..D13 (16-Bit-Bus, wie im COHIRADIAStreamer)
+```
+
+A client that is configured incorrectly displays a warning.
+```
+W (174917) PARLIOSDR: raw: width 8 passt nicht zum DAC (ad9744, 14 Bit), Daten gehen 1:1 an den Bus. I/Q-Strom ohne FPGA: "mode duc"; fertige HF-Samples: DAC-Breite im Client pruefen
+I (174922) PARLIOSDR: Control Befehl empfangen, rekonfiguriere PARLIO...
+I (174929) DACOUT: raw (ad9744): 8 Leitungen, 8-Bit-Bus, 5.000 MSPS (Takt: PLL_F160M, Teiler 32.00)
+```
+
 Like the smisdr, it expects the RF data stream on port 1234, and can listen for the same control commands via port 5000, just like its larger Raspberry Pi sibling.
 
 for example:
