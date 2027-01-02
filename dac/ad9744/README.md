@@ -28,6 +28,24 @@ GPIO39..48 are on LDO channel 4; the firmware sets it to 3.3 V.
 ## Notes
 Offset (straight) binary; the DAC latches on the rising edge of DAC_CLK. The output circuitry depends on the board used.
 
+## TxDAC family
+The AD9744 has smaller pin-compatible relatives. The MSB is on the same pin for all of them; the lower
+resolution parts leave the lowest data pins unconnected.
+
+| Part | Bits | Packages | Unused data pins (SOIC/TSSOP) |
+|---|---|---|---|
+| AD9744 | 14 | SOIC-28, TSSOP-28, LFCSP-32 | none |
+| AD9742 | 12 | SOIC-28, TSSOP-28, LFCSP-32 | the lowest two (pins 13, 14) |
+| AD9740 | 10 | SOIC-28, TSSOP-28, LFCSP-32 | the lowest four (pins 11 to 14) |
+| AD9748 | 8 | LFCSP-32 only | - |
+
+- **AD9742 or AD9740 fitted on an AD9744 layout:** keep "AD9744, 14 bit" in menuconfig. The chip ignores the
+  lower lines. **Do not select 12 or 10 bit here:** the firmware would put its MSB on SD11 or SD9, while the
+  MSB of the chip stays on SD13, and the output signal would be unusable.
+- **Own board wired right-aligned** (SD0 to the LSB of the chip): select "Other parallel DAC" with 8, 10 or 12 bit,
+  or use "Custom DAC directory" with your own folder below `dac/`.
+
+
 ## Boards with an AD9744
 Connect D0..D13 and CLOCK of the board to DAC_CLK and SD0..SD13 as listed above, and connect the grounds.
 Pin numbers, supply and output differ between the boards.
