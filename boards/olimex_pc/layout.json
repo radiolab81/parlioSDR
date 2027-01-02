@@ -1,0 +1,58 @@
+{
+ "source": "Olimex KiCad layout Rev D, identical header pins in Rev B and C (top view)",
+ "headers": [
+  {
+   "name": "EXT1 (2x10), Ethernet at the top, USB-C at the bottom",
+   "rows": [
+    [{"pin": 1, "label": "3V3"}, {"pin": 2, "label": "5V"}],
+    [{"pin": 3, "label": "GND"}, {"pin": 4, "label": "GPIO26"}],
+    [{"pin": 5, "label": "EN"}, {"pin": 6, "label": "GPIO27"}],
+    [{"pin": 7, "label": "GPIO2"}, {"pin": 8, "label": "GPIO14"}],
+    [{"pin": 9, "label": "GPIO15"}, {"pin": 10, "label": "GPIO16"}],
+    [{"pin": 11, "label": "GPIO17"}, {"pin": 12, "label": "GPIO18"}],
+    [{"pin": 13, "label": "GPIO19"}, {"pin": 14, "label": "GPIO20"}],
+    [{"pin": 15, "label": "GPIO32"}, {"pin": 16, "label": "GPIO33"}],
+    [{"pin": 17, "label": "GPIO36"}, {"pin": 18, "label": "GPIO46"}],
+    [{"pin": 19, "label": "GPIO47"}, {"pin": 20, "label": "GPIO48"}]
+   ]
+  },
+  {
+   "name": "UEXT1 (2x5)",
+   "rows": [
+    [{"pin": 1, "label": "3V3"}, {"pin": 2, "label": "GND"}],
+    [{"pin": 3, "label": "GPIO37"}, {"pin": 4, "label": "GPIO38"}],
+    [{"pin": 5, "label": "GPIO23"}, {"pin": 6, "label": "GPIO22"}],
+    [{"pin": 7, "label": "GPIO54"}, {"pin": 8, "label": "GPIO53"}],
+    [{"pin": 9, "label": "GPIO4"}, {"pin": 10, "label": "GPIO5"}]
+   ]
+  }
+ ],
+ "reserved": {},
+ "notes": {
+   "0": "32.768 kHz crystal",
+   "1": "32.768 kHz crystal",
+   "2": "on-board user LED",
+   "3": "card detect switch of the MicroSD slot, 4.7k pull-up",
+   "6": "disables the supply of the audio codec",
+   "7": "I2C SDA to HDMI bridge, codec, camera and display",
+   "8": "I2C SCL to HDMI bridge, codec, camera and display",
+   "9": "I2S bus of the ES8311 audio codec",
+   "10": "I2S bus of the ES8311 audio codec",
+   "11": "I2S bus of the ES8311 audio codec",
+   "12": "I2S bus of the ES8311 audio codec",
+   "13": "I2S bus of the ES8311 audio codec",
+   "20": "optional battery voltage sense (jumper BAT_SENS_E1, open by default)",
+   "21": "reset of the on-board USB hub, 10k pull-up",
+   "22": "I2C SDA of the UEXT connector, 2.2k pull-up",
+   "23": "I2C SCL of the UEXT connector, 2.2k pull-up",
+   "32": "optional external power sense (jumper PWR_SENS_E1, open by default)",
+   "36": "10k pull-up",
+   "39": "MicroSD card slot",
+   "40": "MicroSD card slot",
+   "41": "MicroSD card slot",
+   "42": "MicroSD card slot",
+   "43": "MicroSD card slot",
+   "44": "MicroSD card slot",
+   "45": "switches the SD card supply (MOSFET gate)"
+ }
+}

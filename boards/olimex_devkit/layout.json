@@ -1,0 +1,51 @@
+{
+ "source": "Olimex KiCad layout Rev F (top view)",
+ "headers": [
+  {
+   "name": "EXT1 (left) | EXT2 (right), Ethernet at the top, USB-C at the bottom",
+   "rows": [
+    [{"pin": 20, "label": "GPIO19", "header": "EXT1"}, {"pin": 20, "label": "HS_DM", "header": "EXT2"}],
+    [{"pin": 19, "label": "GPIO18", "header": "EXT1"}, {"pin": 19, "label": "HS_DP", "header": "EXT2"}],
+    [{"pin": 18, "label": "GPIO17", "header": "EXT1"}, {"pin": 18, "label": "GND", "header": "EXT2"}],
+    [{"pin": 17, "label": "GPIO16", "header": "EXT1"}, {"pin": 17, "label": "GPIO26", "header": "EXT2"}],
+    [{"pin": 16, "label": "GPIO15", "header": "EXT1"}, {"pin": 16, "label": "GPIO27", "header": "EXT2"}],
+    [{"pin": 15, "label": "GPIO14", "header": "EXT1"}, {"pin": 15, "label": "GND", "header": "EXT2"}],
+    [{"pin": 14, "label": "GPIO13", "header": "EXT1"}, {"pin": 14, "label": "EN", "header": "EXT2"}],
+    [{"pin": 13, "label": "GPIO12", "header": "EXT1"}, {"pin": 13, "label": "GPIO20", "header": "EXT2"}],
+    [{"pin": 12, "label": "GPIO11", "header": "EXT1"}, {"pin": 12, "label": "GPIO21", "header": "EXT2"}],
+    [{"pin": 11, "label": "GPIO10", "header": "EXT1"}, {"pin": 11, "label": "GPIO22", "header": "EXT2"}],
+    [{"pin": 10, "label": "GPIO9", "header": "EXT1"}, {"pin": 10, "label": "GPIO23", "header": "EXT2"}],
+    [{"pin": 9, "label": "GPIO8", "header": "EXT1"}, {"pin": 9, "label": "GPIO32", "header": "EXT2"}],
+    [{"pin": 8, "label": "GPIO7", "header": "EXT1"}, {"pin": 8, "label": "GPIO33", "header": "EXT2"}],
+    [{"pin": 7, "label": "GPIO6", "header": "EXT1"}, {"pin": 7, "label": "GPIO46", "header": "EXT2"}],
+    [{"pin": 6, "label": "GPIO5", "header": "EXT1"}, {"pin": 6, "label": "GPIO47", "header": "EXT2"}],
+    [{"pin": 5, "label": "GPIO4", "header": "EXT1"}, {"pin": 5, "label": "GPIO48", "header": "EXT2"}],
+    [{"pin": 4, "label": "GPIO3", "header": "EXT1"}, {"pin": 4, "label": "GPIO53", "header": "EXT2"}],
+    [{"pin": 3, "label": "GPIO2", "header": "EXT1"}, {"pin": 3, "label": "GPIO54", "header": "EXT2"}],
+    [{"pin": 2, "label": "GND", "header": "EXT1"}, {"pin": 2, "label": "GND", "header": "EXT2"}],
+    [{"pin": 1, "label": "3V3", "header": "EXT1"}, {"pin": 1, "label": "5V", "header": "EXT2"}]
+   ]
+  }
+ ],
+ "reserved": {},
+ "notes": {
+   "0": "32.768 kHz crystal",
+   "1": "32.768 kHz crystal",
+   "2": "on-board user LED",
+   "3": "card detect switch of the MicroSD slot, 4.7k pull-up",
+   "4": "SPI clock of the pUEXT connector",
+   "5": "SPI chip select of the pUEXT connector",
+   "7": "I2C SDA (pUEXT, camera, display), 2.2k pull-up",
+   "8": "I2C SCL (pUEXT, camera, display), 2.2k pull-up",
+   "36": "10k pull-up",
+   "39": "MicroSD card slot",
+   "40": "MicroSD card slot",
+   "41": "MicroSD card slot",
+   "42": "MicroSD card slot",
+   "43": "MicroSD card slot",
+   "44": "MicroSD card slot",
+   "45": "switches the SD card supply (MOSFET gate)",
+   "53": "SPI MOSI of the pUEXT connector",
+   "54": "SPI MISO of the pUEXT connector"
+ }
+}

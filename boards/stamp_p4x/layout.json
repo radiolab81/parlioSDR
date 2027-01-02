@@ -1,0 +1,73 @@
+{
+ "source": "M5Stack pinmap and schematic V1.0 (top view, USB-C at the bottom)",
+ "headers": [
+  {
+   "name": "U1 left pads 1-19 | right pads 20-38",
+   "rows": [
+    [{"pin": 1, "label": "GPIO15"}, {"pin": 20, "label": "GPIO23"}],
+    [{"pin": 2, "label": "GPIO14"}, {"pin": 21, "label": "GPIO22"}],
+    [{"pin": 3, "label": "GPIO12"}, {"pin": 22, "label": "GPIO21"}],
+    [{"pin": 4, "label": "GPIO11"}, {"pin": 23, "label": "GPIO20"}],
+    [{"pin": 5, "label": "GPIO10"}, {"pin": 24, "label": "GPIO19"}],
+    [{"pin": 6, "label": "GPIO9"}, {"pin": 25, "label": "GPIO18"}],
+    [{"pin": 7, "label": "GPIO8"}, {"pin": 26, "label": "GPIO17"}],
+    [{"pin": 8, "label": "GPIO7"}, {"pin": 27, "label": "GPIO16"}],
+    [{"pin": 9, "label": "GPIO1"}, {"pin": 28, "label": "3V3"}],
+    [{"pin": 10, "label": "GPIO50"}, {"pin": 29, "label": "GPIO13"}],
+    [{"pin": 11, "label": "GPIO0"}, {"pin": 30, "label": "GPIO37"}],
+    [{"pin": 12, "label": "GPIO49"}, {"pin": 31, "label": "GPIO39"}],
+    [{"pin": 13, "label": "GND"}, {"pin": 32, "label": "GPIO38"}],
+    [{"pin": 14, "label": "5VIN"}, {"pin": 33, "label": "GPIO34"}],
+    [{"pin": 15, "label": "VBUS"}, {"pin": 34, "label": "EN"}],
+    [{"pin": 16, "label": "GPIO4"}, {"pin": 35, "label": "GPIO5"}],
+    [{"pin": 17, "label": "GPIO27"}, {"pin": 36, "label": "GPIO35"}],
+    [{"pin": 18, "label": "GPIO6"}, {"pin": 37, "label": "GPIO2"}],
+    [{"pin": 19, "label": "GPIO26"}, {"pin": 38, "label": "GND"}]
+   ]
+  },
+  {
+   "name": "U1 top pads 46-65 | bottom pads 39-45",
+   "rows": [
+    [{"pin": 46, "label": "GPIO32"}, {"pin": 39, "label": "5V"}],
+    [{"pin": 47, "label": "GPIO36"}, {"pin": 40, "label": "HS_DP"}],
+    [{"pin": 48, "label": "GPIO35"}, {"pin": 41, "label": "HS_DM"}],
+    [{"pin": 49, "label": "GPIO41"}, {"pin": 42, "label": "GND"}],
+    [{"pin": 50, "label": "GPIO33"}, {"pin": 43, "label": "GPIO24"}],
+    [{"pin": 51, "label": "GPIO31"}, {"pin": 44, "label": "GPIO25"}],
+    [{"pin": 52, "label": "GPIO28"}, {"pin": 45, "label": "GPIO3"}],
+    [{"pin": 53, "label": "GPIO30"}, null],
+    [{"pin": 54, "label": "GPIO29"}, null],
+    [{"pin": 55, "label": "GPIO52"}, null],
+    [{"pin": 56, "label": "GND"}, null],
+    [{"pin": 57, "label": "DSI_D0_N"}, null],
+    [{"pin": 58, "label": "DSI_D0_P"}, null],
+    [{"pin": 59, "label": "GND"}, null],
+    [{"pin": 60, "label": "DSI_CK_P"}, null],
+    [{"pin": 61, "label": "DSI_CK_N"}, null],
+    [{"pin": 62, "label": "GND"}, null],
+    [{"pin": 63, "label": "DSI_D1_N"}, null],
+    [{"pin": 64, "label": "DSI_D1_P"}, null],
+    [{"pin": 65, "label": "GND"}, null]
+   ]
+  }
+ ],
+ "reserved": {},
+ "notes": {
+   "9": "also I2C SCL on the camera and SDIO board connectors (no pull-up on the module)",
+   "11": "also I2C SDA on the camera and SDIO board connectors (no pull-up on the module)",
+   "34": "JTAG source strapping pin",
+   "35": "BOOT, 10k pull-up; on pads 36 and 48",
+   "36": "10k pull-up",
+   "40": "SDIO board connector only",
+   "42": "SDIO board connector only",
+   "43": "SDIO board connector only",
+   "44": "SDIO board connector only",
+   "45": "SDIO board connector only",
+   "46": "SDIO board connector only",
+   "47": "SDIO board connector only",
+   "48": "SDIO board connector only",
+   "51": "SDIO board connector only",
+   "53": "camera connector (MCLK)",
+   "54": "camera connector (reset)"
+ }
+}
