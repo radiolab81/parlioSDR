@@ -25,14 +25,15 @@ class ModelTest(unittest.TestCase):
 
     def test_reads_boards_and_dacs(self):
         boards, dacs = self.repo.boards(), self.repo.dacs()
-        self.assertEqual(len(boards), 10)
+        self.assertEqual(len(boards), 13)
         self.assertEqual({k: d.bits for k, d in dacs.items()}, {"ad9744": 14, "r2r8": 8, "r2r10": 10})
         for b in boards.values():
             pos = b.header_positions()
             missing = [g for g in b.default_pins().values() if g >= 0 and g not in pos]
             self.assertEqual(missing, [], b.id)
-            numbers = [p["pin"] for h in b.headers for r in h["rows"] for p in r]
-            self.assertEqual(len(numbers), sum(len(h["rows"]) * 2 for h in b.headers))
+            numbers = [p["pin"] for h in b.headers for r in h["rows"] for p in r if p]
+            if b.id != "stamp_p4x":     # modules may have sides of unequal length
+                self.assertEqual(len(numbers), sum(len(h["rows"]) * 2 for h in b.headers))
 
     def test_swap(self):
         p = self.repo.new_project("t", "module_dev_kit", "ad9744")
@@ -84,6 +85,17 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(sorted(pads), list(range(1, 77)))
         self.repo.create_board("b3", "x", "pico", "2 3")
         self.assertNotIn("BOARD_ETH_PHY_ADDR", (self.repo.root / "boards/b3/board.h").read_text())
+
+    def test_olimex_and_stamp(self):
+        boards = self.repo.boards()
+        self.assertEqual(boards["olimex_devkit"].header_positions()[9], "EXT1 pin 10")
+        self.assertEqual(boards["olimex_devkit"].header_positions()[20], "EXT2 pin 13")
+        for name in ("olimex_devkit", "olimex_pc"):
+            self.assertEqual(boards[name].eth_pins(), boards["eth"].eth_pins(), name)
+        self.assertEqual(boards["olimex_pc"].defines["BOARD_HAS_USB"], 0)
+        pads = [p["pin"] for h in boards["stamp_p4x"].headers for r in h["rows"] for p in r if p]
+        self.assertEqual(sorted(pads), list(range(1, 66)))
+        self.assertEqual(boards["stamp_p4x"].header_positions()[16], "U1 pin 27")
 
     def test_generate_and_reload(self):
         p = self.repo.new_project("t", "module_dev_kit", "r2r8")

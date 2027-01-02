@@ -3,6 +3,9 @@
 #ifndef BOARD_HAS_ETH
 #define BOARD_HAS_ETH 1          // 0 in board.h: Board ohne Ethernet-PHY, Netzwerk nur ueber USB
 #endif
+#ifndef BOARD_HAS_USB
+#define BOARD_HAS_USB 1          // 0 in board.h: High-Speed-USB anderweitig belegt, Netzwerk nur ueber LAN
+#endif
 
 // DAC-Auswahl: idf.py menuconfig -> "parlioSDR DAC" (Ordner dac/)
 #include "dac.h"
@@ -610,8 +613,12 @@ void app_main(void) {
     // 2. Netzwerk & Parlio initialisieren
     init_network();
     mdns_start();
+#if BOARD_HAS_USB
     if (usb_net_start() != ESP_OK)
         ESP_LOGW(TAG, "USB-NCM nicht verfuegbar - %s", BOARD_HAS_ETH ? "nur LAN" : "kein Netzwerk!");
+#else
+    ESP_LOGI(TAG, "Board ohne USB-Device-Port: Netzwerk nur ueber LAN");
+#endif
     if (g_mode == SDR_MODE_RAW) {
         update_parlio_settings(current_rate, current_width);   // Standard: wie bisher
     } else {

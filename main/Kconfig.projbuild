@@ -26,6 +26,12 @@ menu "parlioSDR Board"
             bool "Waveshare ESP32-P4-Core-DEV-KIT (USB only)"
         config PARLIOSDR_BOARD_CORE
             bool "Waveshare ESP32-P4-Core (module) (USB only)"
+        config PARLIOSDR_BOARD_OLIMEX_DEVKIT
+            bool "Olimex ESP32-P4-DevKit"
+        config PARLIOSDR_BOARD_OLIMEX_PC
+            bool "Olimex ESP32-P4-PC (LAN only)"
+        config PARLIOSDR_BOARD_STAMP_P4X
+            bool "M5Stack Stamp-P4X (USB only)"
         config PARLIOSDR_BOARD_CUSTOM
             bool "Custom board directory (tools/pinplanner)"
     endchoice

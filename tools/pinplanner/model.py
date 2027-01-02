@@ -60,14 +60,14 @@ class Board:
         return {self.defines[d]: d for d in ETH_DEFINES if self.defines.get(d, -1) >= 0}
 
     def header_positions(self):
-        """gpio -> 'P6 pin 7'"""
+        """gpio -> 'P6 pin 7'; a pin may name its own "header" if the two columns are separate strips"""
         pos = {}
         for h in self.headers:
             for row in h["rows"]:
                 for pin in row:
                     m = pin and re.fullmatch(r"GPIO(\d+)", pin["label"])
                     if m:
-                        pos[int(m.group(1))] = f"{h['name'].split()[0]} pin {pin['pin']}"
+                        pos[int(m.group(1))] = f"{pin.get('header') or h['name'].split()[0]} pin {pin['pin']}"
         return pos
 
 
@@ -195,7 +195,8 @@ class Repo:
                 used.setdefault(g, []).append(s)
         wired = set(DATA_SIGNALS[:dac.bits]) | {"DAC_CLK"}
         eth, pos = board.eth_pins(), board.header_positions()
-        ldo_ok = board.defines.get("BOARD_IO_LDO_CHAN", -1) >= 0 and board.defines.get("BOARD_IO_LDO_MV") == 3300
+        ldo_ok = board.defines.get("BOARD_IO_3V3_FIXED") == 1 or (
+            board.defines.get("BOARD_IO_LDO_CHAN", -1) >= 0 and board.defines.get("BOARD_IO_LDO_MV") == 3300)
         for s in SIGNALS:
             g = prj.pins.get(s, -1)
             if g < 0:

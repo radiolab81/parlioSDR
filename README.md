@@ -13,6 +13,7 @@ Original author: radiolab81. Extensions by CPG-Archive:
 - **v3.1** (RL81, 29.12.2026): DAC abstraction layer and board selection, both chosen in `idf.py menuconfig`, plus fixes (see [Changes in v3.1](#changes-in-v31))
 - **v3.2** (RL81, 29.12.2026): new Qt pin planner to wire boards and DACs graphically ([tools/pinplanner](tools/pinplanner/)), data lines moved off the SD card and ESP32-C6 reset pins (NANO and WIFI6 boards need rewiring), and `raw` mode now starts with a bus width matching the DAC.
 - **v3.2.1** (RL81, 01.01.2027): support for five boards without Ethernet (WIFI6-DB, WIFI6, Pico, Core-DEV-KIT, Core module), network via USB-NCM only.
+- **v3.2.2** (RL81, 02.01.2027): three more boards, Olimex ESP32-P4-DevKit (LAN and USB), Olimex ESP32-P4-PC (LAN only) and M5Stack Stamp-P4X (USB only), with console and flashing over USB-C via the `sdkconfig.board` file of each board.
 
 For high-speed connection of a DAC/ADC in SDR applications, some new MCUs from Espressif, like the ESP32-P4, offer the PARLIO/Parallel IO Interface.
 https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/peripherals/parlio/index.html
@@ -243,9 +244,14 @@ DAC and board are wired permanently, so both are selected at compile time with `
 | Waveshare ESP32-P4-Pico, USB only | [boards/pico](boards/pico/) |
 | Waveshare ESP32-P4-Core-DEV-KIT, USB only | [boards/core_dev_kit](boards/core_dev_kit/) |
 | Waveshare ESP32-P4-Core (module), USB only | [boards/core](boards/core/) |
+| Olimex ESP32-P4-DevKit | [boards/olimex_devkit](boards/olimex_devkit/) |
+| Olimex ESP32-P4-PC, LAN only | [boards/olimex_pc](boards/olimex_pc/) |
+| M5Stack Stamp-P4X (module), USB only | [boards/stamp_p4x](boards/stamp_p4x/) |
 
 The boards marked "USB only" have no Ethernet port; the host connects over USB-NCM (see their README for the
-connector). The ETH board and the PICO-format boards carry the DAC signals on the same header positions.
+connector). The ETH board and the Waveshare PICO-format boards carry the DAC signals on the same header positions.
+The Olimex boards and the Stamp-P4X program and log over their USB-C port only with the extra settings file
+`sdkconfig.board` of their folder (see their README).
 
 ![board_menucfg1](/www/board_menucfg1.png)
 
