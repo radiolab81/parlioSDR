@@ -26,7 +26,48 @@ Other boards: see the README in the respective folder below [boards/](../../boar
 GPIO39..48 are on LDO channel 4; the firmware sets it to 3.3 V.
 
 ## Notes
-Offset binary; the DAC latches on the rising edge of DAC_CLK. The output circuitry is not documented here yet.
+Offset (straight) binary; the DAC latches on the rising edge of DAC_CLK. The output circuitry depends on the board used.
 
-## Board design
-Design files go to [hardware/](hardware/).
+## Boards with an AD9744
+Connect D0..D13 and CLOCK of the board to DAC_CLK and SD0..SD13 as listed above, and connect the grounds.
+Pin numbers, supply and output differ between the boards.
+
+### Ready-made module "DAC_AD9744_V1.0"
+![AD9744 module DAC_AD9744_V1.0](ad9744_module.jpg)
+
+Sold by various online marketplace vendors, search for "AD9744 14 bit DAC module". It has been reported to work
+well with parlioSDR. No vendor is linked here, as such listings change often, and board revisions may differ.
+
+- 2x10 pin header, labelled on the board: D0..D13, CLK, NC, GND, +5V
+- supply 5 V (screw terminal or the +5V header pins). Never connect the +5V pins to a 3.3 V pin or a GPIO
+- output on an SMA connector, with filter and amplifier stage on the board and a potentiometer for the gain
+
+### AD9744 Ersatz Eval Board Rev. A (open hardware files)
+KiCad project, schematic, BOM, Gerbers and user guide by DarkArtLabs:
+[our fork](https://github.com/radiolab81/AD9744-Ersatz-Eval-Board-Rev.-A),
+[original](https://github.com/DarkArtLabs/AD9744-Ersatz-Eval-Board-Rev.-A).
+Not tested with parlioSDR yet.
+
+| J1 pin | Signal | J1 pin | Signal |
+|---|---|---|---|
+| 1 | CLK | 2 | D13 |
+| 3 | D12 | 4 | D11 |
+| 5 | D10 | 6 | D9 |
+| 7 | D8 | 8 | D7 |
+| 9 | D6 | 10 | D5 |
+| 11 | D4 | 12 | D3 |
+| 13 | D2 | 14 | D1 |
+| 15 | D0 | 16 | 3.3 V |
+| 17 | GND | 18 | GND |
+
+- **JP1 (data format):** parlioSDR needs straight binary, that is MODE to GND (JP1 pins 2-3). The AD9744 data
+  sheet defines MODE = DCOM as straight binary and DVDD as two's complement; the schematic note and user guide
+  of the board state the opposite. Check the jumper against the schematic, not against the position names.
+- **JP2:** leave open, the clock comes from J1.
+- **JP3:** closed, the whole board is supplied with 3.3 V through J1 pin 16; open, the analog part needs its own
+  3.3 V at J4.
+- **Output:** 50 ohm through a transformer (T2-1T), so no DC and a lower limit of about 70 kHz. There is no
+  reconstruction filter on the board, add a low-pass behind the SMA connector.
+
+## Own board designs
+Design files made for this project go to [hardware/](hardware/).
